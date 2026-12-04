@@ -1,0 +1,98 @@
+name: Minification et Déploiement SSH (o2switch)
+
+on:
+  push:
+    branches: [ main ]
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: 'true'
+
+jobs:
+  deploy:
+    name: Build & Deploy Plugin sur o2switch
+    runs-on: ubuntu-latest
+    environment: Production
+
+    steps:
+      - name: 1. Récupération du code
+        uses: actions/checkout@v4
+
+      # 2️⃣ WHITELIST PARE-FEU O2SWITCH (Lancé tôt pour laisser le temps d'ouverture)
+      - name: 2. Récupération de l'IP publique du runner
+        id: ip
+        run: |
+          ENV_IPV4=$(curl -s https://api.ipify.org)
+          echo "ipv4=$ENV_IPV4" >> $GITHUB_OUTPUT
+
+      - name: 3. Ouverture du pare-feu cPanel o2switch
+        run: |
+          IP="${{ steps.ip.outputs.ipv4 }}"
+          PORT=${{ secrets.SFTP_PORT }}
+          echo "Whitelisting IP: $IP on port $PORT"
+
+          curl -sm 45 -H "Authorization: cpanel ${{ secrets.CPANEL_LOGIN }}:${{ secrets.CPANEL_TOKEN }}" \
+            "https://${{ secrets.CPANEL_SERVER }}:2083/execute/SshWhitelist/add?address=$IP&port=$PORT&direction=in" | jq
+
+      # 3️⃣ MINIFICATION DES ASSETS SUR GITHUB
+      - name: 4. Installation de Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: 5. Minification CSS et JS
+        run: |
+          npm install -g clean-css-cli terser
+          cleancss -o assets/css/form.min.css assets/css/form.min.css
+          cleancss -o assets/css/modal.min.css assets/css/modal.min.css
+          terser assets/js/form.min.js -c -m -o assets/js/form.min.js
+          terser assets/js/modal.min.js -c -m -o assets/js/modal.min.js
+
+      # 4️⃣ CONFIGURATION SSH & SYNCHRONISATION RSYNC
+      - name: 6. Configuration de l'agent SSH
+        uses: webfactory/ssh-agent@v0.9.0
+        with:
+          ssh-private-key: ${{ secrets.SFTP_PRIVATE_KEY }}
+
+      - name: 7. Synchronisation des fichiers du plugin via Rsync
+        run: |
+          PLUGIN_REMOTE_DIR="${{ secrets.SFTP_TARGET_DIR }}/wp-content/plugins/ggcom-inscription-infolettre"
+          PLUGIN_REMOTE_DIR=$(echo $PLUGIN_REMOTE_DIR | sed 's#//#/#g')
+
+          # Création du dossier sur le serveur s'il n'existe pas encore
+          ssh -o StrictHostKeyChecking=no -o ConnectTimeout=60 -p ${{ secrets.SFTP_PORT }} ${{ secrets.SFTP_USER }}@${{ secrets.SFTP_HOST }} "mkdir -p $PLUGIN_REMOTE_DIR"
+
+          # Synchronisation rapide (envoie uniquement les fichiers modifiés, supprime les anciens)
+          rsync -avz --delete \
+            --exclude='.git*' \
+            --exclude='.github/' \
+            --exclude='README.md' \
+            -e "ssh -o StrictHostKeyChecking=no -o ConnectTimeout=60 -p ${{ secrets.SFTP_PORT }}" \
+            ./ ${{ secrets.SFTP_USER }}@${{ secrets.SFTP_HOST }}:$PLUGIN_REMOTE_DIR/
+
+      # 5️⃣ ACTIVATION & CACHE WP-CLI
+      - name: 8. Rafraîchissement des permaliens et du cache WordPress
+        run: |
+          ssh -o StrictHostKeyChecking=no -o ConnectTimeout=60 -p ${{ secrets.SFTP_PORT }} ${{ secrets.SFTP_USER }}@${{ secrets.SFTP_HOST }} << 'EOF'
+            set -e
+            cd ${{ secrets.SFTP_TARGET_DIR }}
+
+            if command -v wp > /dev/null 2>&1; then
+              wp plugin activate ggcom-inscription-infolettre || true
+              wp rewrite flush --hard
+              wp cache flush
+            fi
+          EOF
+
+      # 6️⃣ FERMETURE DU PARE-FEU (Exécuté même en cas d'erreur)
+      - name: 9. Suppression de l'IP du pare-feu o2switch
+        if: always()
+        run: |
+          IP="${{ steps.ip.outputs.ipv4 }}"
+          PORT=${{ secrets.SFTP_PORT }}
+          echo "Removing GitHub runner IP from whitelist: $IP"
+
+          curl -sm 45 -H "Authorization: cpanel ${{ secrets.CPANEL_LOGIN }}:${{ secrets.CPANEL_TOKEN }}" \
+            "https://${{ secrets.CPANEL_SERVER }}:2083/execute/SshWhitelist/remove?address=$IP&port=$PORT&direction=in" | jq
+
+          curl -sm 45 -H "Authorization: cpanel ${{ secrets.CPANEL_LOGIN }}:${{ secrets.CPANEL_TOKEN }}" \
+            "https://${{ secrets.CPANEL_SERVER }}:2083/execute/SshWhitelist/remove?address=$IP&port=$PORT&direction=out" | jq
