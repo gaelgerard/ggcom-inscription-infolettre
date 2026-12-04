@@ -1,4 +1,3 @@
-/* Conteneur principal avec l'image de fond */
 .ggcom-infolettre-wrapper {
     position: relative;
     text-align: center;
@@ -7,28 +6,28 @@
     border-radius: 12px;
     color: #6f501f;
     width: 100%;
-    min-height: 97dvh; /* 'dvh' s'adapte à la barre d'adresse mobile */
+    height: 100%;
     margin: 0 auto;
     box-sizing: border-box;
     overflow: hidden; /* Maintient le border-radius sur l'image */
     z-index: 1;
 }
 
-/* L'arrière-plan fixe géré séparément */
+/* L'arrière-plan contenu strictement dans le wrapper */
 .ggcom-infolettre-wrapper::before {
     content: "";
-    position: fixed;
-    top: 0;
-    left: 0;
+    position: absolute;
+    inset: 0; /* Équivalent à top: 0; right: 0; bottom: 0; left: 0; */
     width: 100%;
-    height: 100lvh; /* Évite les sauts quand la barre Safari se rétracte */
+    height: 100%;
     background-image: url('../images/vannerie-feuilles-tressees.jpg');
     background-size: cover;
     background-position: center center;
     background-repeat: no-repeat;
-    z-index: -1; /* Place l'image derrière votre contenu */
-    pointer-events: none; /* Empêche l'image de bloquer les clics */
+    z-index: -1;
+    pointer-events: none;
 }
+
 
 
 .ggcom-infolettre-wrapper *,
