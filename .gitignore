@@ -1,0 +1,16 @@
+# Fichiers système (Windows & macOS)
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Dossiers des éditeurs de code (VS Code, PhpStorm)
+.vscode/
+.idea/
+
+# Dépendances et outils de build (si vous en ajoutez plus tard)
+node_modules/
+vendor/
+
+# Fichiers d'environnement et logs locaux
+.env
+*.log
