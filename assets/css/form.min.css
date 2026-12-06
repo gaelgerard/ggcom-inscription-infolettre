@@ -9,7 +9,8 @@
     height: 100%;
     margin: 0 auto;
     box-sizing: border-box;
-    overflow: hidden; /* Maintient le border-radius sur l'image */
+    overflow: hidden;
+    /* Maintient le border-radius sur l'image */
     z-index: 1;
 }
 
@@ -17,7 +18,8 @@
 .ggcom-infolettre-wrapper::before {
     content: "";
     position: absolute;
-    inset: 0; /* Équivalent à top: 0; right: 0; bottom: 0; left: 0; */
+    inset: 0;
+    /* Équivalent à top: 0; right: 0; bottom: 0; left: 0; */
     width: 100%;
     height: 100%;
     background-image: url('../images/vannerie-feuilles-tressees.jpg');
@@ -27,20 +29,22 @@
     z-index: -1;
     pointer-events: none;
 }
-.is-inside-iframe { 
-    .ggcom-infolettre-wrapper {
-        padding: 0;
-    }
-    .ggcom-infolettre-wrapper::before {
-        content: none;
-    }
-    .hidden-if-modal {
-        display:none;
-    }
+
+.is-inside-iframe .ggcom-infolettre-wrapper {
+    padding: 0;
 }
+
+.is-inside-iframe .ggcom-infolettre-wrapper::before {
+    content: none;
+}
+
+.is-inside-iframe .hidden-if-modal {
+    display: none;
+}
+
 .is-standalone-page .shown-if-modal {
-        display:none;
-}   
+    display: none;
+}
 
 .ggcom-infolettre-wrapper *,
 .ggcom-infolettre-wrapper *::before,
@@ -60,8 +64,8 @@
 }
 
 .is-inside-iframe .ggcom-infolettre-form-container {
-  max-width: none;
-  min-height: 98vh;
+    max-width: none;
+    min-height: 98vh;
 }
 
 /* Formulaire */
@@ -123,13 +127,15 @@
     text-align: left;
     color: #8390A4;
 }
+
 /* Image d'entête non souhaitable sur la page */
 .is-standalone-page #form-image-container {
     display: none;
 }
 
 /* Groupes de champs */
-.ggcom-form-group, .ggcom-form-headings {
+.ggcom-form-group,
+.ggcom-form-headings {
     display: flex;
     flex-direction: column;
     gap: 6px;
@@ -140,11 +146,13 @@
     width: 100%;
     max-width: 100%;
 }
-.ggcom-form-headings {
-}
+
+.ggcom-form-headings {}
+
 .ggcom-infolettre-entry-block {
     width: 100%;
 }
+
 .ggcom-form-group label.ggcom-infolettre-entry-label {
     font-weight: 700;
     text-align: left;
@@ -251,7 +259,8 @@
     .ggcom-infolettre-wrapper {
         padding: 28px 15px;
     }
+
     .is-inside-iframe .ggcom-infolettre-wrapper {
-      padding: 0;
+        padding: 0;
     }
 }
