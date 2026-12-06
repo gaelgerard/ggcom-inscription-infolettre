@@ -93,7 +93,7 @@ class Handler {
      * Envoie l'e-mail d'accès au cours de vannerie sauvage
      */
     private function send_course_email(string $email, string $prenom): bool {
-        $subject    = 'Accédez au cours : Vannerie sauvage';
+        $subject    = '🌿 Accédez au cours : Vannerie sauvage';
         $course_url = home_url('/comment-acceder-au-cours-en-ligne-dessous-de-tasse-cordelettes/');
         $site_url   = home_url('/');
 

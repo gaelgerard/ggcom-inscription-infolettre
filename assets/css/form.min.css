@@ -29,7 +29,13 @@
     z-index: -1; /* Place l'image derrière votre contenu */
     pointer-events: none; /* Empêche l'image de bloquer les clics */
 }
+.is-inside-iframe .ggcom-infolettre-wrapper {
+  padding: 0;
+}
 
+.is-inside-iframe .ggcom-infolettre-wrapper::before {
+  content: none;
+}
 
 .ggcom-infolettre-wrapper *,
 .ggcom-infolettre-wrapper *::before,
@@ -38,7 +44,7 @@
 }
 
 .ggcom-infolettre-form-container {
-    max-width: 540px;
+    max-width: 920px;
     margin: 0 auto;
     text-align: center;
     background-color: rgba(255, 255, 255, 0.96);
@@ -48,7 +54,17 @@
 
 }
 
+.is-inside-iframe .ggcom-infolettre-form-container {
+  max-width: none;
+  min-height: 98vh;
+}
+
 /* Formulaire */
+/* Force le masquage de tout élément portant l'attribut HTML hidden, même s'il a un display: flex */
+.ggcom-infolettre-wrapper [hidden] {
+    display: none !important;
+}
+
 .ggcom-infolettre-form {
     display: flex;
     flex-direction: column;
@@ -102,17 +118,28 @@
     text-align: left;
     color: #8390A4;
 }
+/* Image d'entête non souhaitable sur la page */
+.is-standalone-page #form-image-container {
+    display: none;
+}
 
 /* Groupes de champs */
-.ggcom-form-group {
+.ggcom-form-group, .ggcom-form-headings {
     display: flex;
     flex-direction: column;
     gap: 6px;
     padding: 0 16px;
     word-wrap: break-word;
     outline: none;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 100%;
 }
-
+.ggcom-form-headings {
+}
+.ggcom-infolettre-entry-block {
+    width: 100%;
+}
 .ggcom-form-group label.ggcom-infolettre-entry-label {
     font-weight: 700;
     text-align: left;
@@ -218,5 +245,8 @@
 @media (max-width: 480px) {
     .ggcom-infolettre-wrapper {
         padding: 28px 15px;
+    }
+    .is-inside-iframe .ggcom-infolettre-wrapper {
+      padding: 0;
     }
 }

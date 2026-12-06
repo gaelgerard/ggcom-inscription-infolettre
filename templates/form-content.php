@@ -10,6 +10,10 @@ if (!defined('ABSPATH')) {
 ?>
 <div class="ggcom-infolettre-wrapper">
     <div class="ggcom-infolettre-form-container">
+        <div id="form-image-container" class="sib-image-container" style="">
+            <img src="<?php echo GGCOM_INFOLETTRE_URL; ?>/assets/images/vannerie-feuilles-tressees.jpg" style="display: block; object-fit: cover; width: 100%; height: 184px;" alt="" title="">
+
+        </div>
         <form class="ggcom-infolettre-form" data-ajax-url="<?php echo esc_url(admin_url('admin-ajax.php')); ?>" novalidate>
             <input type="hidden" name="action" value="inscription_brevo_vannerie_sauvage">
             <?php wp_nonce_field('brevo_inscription_nonce', 'nonce'); ?>
@@ -19,16 +23,16 @@ if (!defined('ABSPATH')) {
                 <label for="ggcom-website">Site web</label>
                 <input type="text" id="ggcom-website" name="website" tabindex="-1" autocomplete="off">
             </div>
-
-                       <div class="ggcom-form-group">
+            <div class="ggcom-form-headings">
                 <div class="ggcom-infolettre-form-block ggcom-infolettre-title">
-                    <p>Cours en ligne</p>
+                    <p>Apprends à tresser avec des feuilles</p>
                 </div>
             </div>
 
-            <div class="ggcom-form-group">
+            <div class="ggcom-form-headings">
                 <div class="ggcom-infolettre-form-block ggcom-infolettre-subtitle">
                     <div class="ggcom-infolettre-text-form-block">
+                        <p>Un cours gratuit en 9 leçons pour faire tes premiers pas en vannerie sauvage et fabriquer des dessous de tasse et des cordelettes.</p>
                         <p>Reçois ton lien pour accéder au cours en ligne</p>
                         <p>🌿<strong>Apprendre la vannerie sauvage avec des feuilles : dessous de tasse et cordelettes</strong>🌿</p>
                     </div>
@@ -38,7 +42,7 @@ if (!defined('ABSPATH')) {
             <div class="ggcom-form-group">
                 <div class="ggcom-infolettre-input ggcom-infolettre-form-block">
                     <div class="ggcom-infolettre-entry ggcom-infolettre-entry-block">
-            <div class="ggcom-form-feedback" role="status" aria-live="polite" hidden></div>
+                        <div class="ggcom-form-feedback" role="status" aria-live="polite" hidden></div>
 
                         <div class="ggcom-infolettre-label-row">
                             <label class="ggcom-infolettre-entry-label" for="email" data-required="*">Entre ton e-mail</label>
@@ -81,9 +85,38 @@ if (!defined('ABSPATH')) {
                     <span class="ggcom-btn-text">Recevoir le cours gratuit</span>
                     <span class="ggcom-btn-loader" hidden>Envoi en cours...</span>
                 </button>
+                <p>
+                    <em style="box-sizing: border-box;">Gratuit. Tu recevras le lien du cours et mes prochains partages sur la vannerie sauvage, désinscription en un clic à tout moment.</em>
+                </p>
             </div>
 
 
         </form>
+        <!-- Écran 2 : Confirmation après validation du formulaire -->
+        <div class="ggcom-infolettre-success" role="status" aria-live="polite" hidden>
+            
+            <div class="ggcom-form-group">
+                <div class="ggcom-infolettre-form-block ggcom-infolettre-title" style="margin-bottom: 32px;">
+                    <p>C'est tout bon, ton inscription est validée ! 🌿</p>
+                </div>
+            </div>
+
+            <div class="ggcom-form-group">
+                <div class="ggcom-infolettre-form-block ggcom-infolettre-subtitle">
+                    <div class="ggcom-infolettre-text-form-block">
+                        <p>Un e-mail contenant ton lien d'accès au cours « Apprends à tresser avec des feuilles » est en route vers ta boîte mail.</p>
+                        <p>(Pense à vérifier ton dossier spams ou l'onglet « Promotions » si tu ne le vois pas arriver d'ici 2-3 minutes).</p>
+                        <p>On se retrouve très vite pour tes premiers pas en vannerie sauvage !</p>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
+<script>
+    if (window.self !== window.top) {
+        document.documentElement.classList.add('is-inside-iframe');
+    } else {
+        document.documentElement.classList.add('is-standalone-page');
+    }
+</script>
