@@ -13,7 +13,7 @@ class Router {
     }
 
     public function add_rewrite_rules(): void {
-        add_rewrite_rule('^inscription-lettre/vannerie/?$', 'index.php?ggcom_iframe_form=1', 'top');
+        add_rewrite_rule('^formulaire-cours-gratuit/vannerie/?$', 'index.php?ggcom_iframe_form=1', 'top');
     }
 
     public function add_query_vars(array $vars): array {

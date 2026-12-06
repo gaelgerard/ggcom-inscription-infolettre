@@ -7,7 +7,7 @@ Extension WordPress sur mesure développée pour le site **123 Nous Irons Aux Bo
 * **Architecture légère & rapide :** Aucun appel manuel à `wp-load.php` ; chargement conditionnel des styles et scripts uniquement sur les pages concernées.
 * **Double intégration :**
   * **Shortcode natif :** `[ggcom_infolettre]` pour une intégration directe dans l'éditeur de blocs (Twenty Twenty-Five).
-  * **Route Iframe dédiée :** URL autonome `/inscription-lettre/vannerie/` sans en-tête ni pied de page pour les intégrations externes.
+  * **Route Iframe dédiée :** URL autonome `/formulaire-cours-gratuit/vannerie/` sans en-tête ni pied de page pour les intégrations externes.
 * **Intégration Brevo (API v3) :** Ajout et mise à jour automatique des contacts dans les listes ciblées (`listIds`).
 * **E-mail transactionnel HTML :** Envoi immédiat du lien d'accès au cours via `wp_mail()` avec template HTML dédié.
 * **Sécurité renforcée :** Vérification par Nonce WordPress, champ piège anti-bot (Honeypot), nettoyage des entrées (`Sanitization`) et échappement des sorties (`Escaping`).
@@ -32,7 +32,7 @@ ggcom-inscription-infolettre/
 │   │   └── modal.min.js              # Script de la pop-up
 ├── includes/
 │   ├── class-handler.php             # Traitement AJAX, appel API Brevo et envoi d'e-mail
-│   ├── class-router.php              # Gestion de la route personnalisée /inscription-lettre/vannerie/
+│   ├── class-router.php              # Gestion de la route personnalisée /formulaire-cours-gratuit/vannerie/
 │   └── class-shortcode.php           # Enregistrement du shortcode et chargement des assets
 │   └── class-modal.php               # Addichage conditionnel et différé de la pop-up d"inscription
 ├── templates/
@@ -58,7 +58,7 @@ ggcom-inscription-infolettre/
 3. **Installation :**
    * Placez le dossier `ggcom-inscription-infolettre` dans `/wp-content/plugins/`.
    * Activez l'extension dans le tableau de bord WordPress (**Extensions > Extensions installées**).
-   * *Note : L'activation rafraîchit automatiquement les règles de permaliens pour activer la route `/inscription-lettre/vannerie/`.*
+   * *Note : L'activation rafraîchit automatiquement les règles de permaliens pour activer la route `/formulaire-cours-gratuit/vannerie/`.*
 
 ---
 
@@ -85,7 +85,7 @@ Exemple d'intégration HTML :
 ## 🛠️ Maintenance & Mise à jour
 
 * **Cache navigateur :** Lors de toute modification dans `assets/css/` ou `assets/js/`, pensez à incrémenter la constante `GGCOM_INFOLETTRE_VERSION` dans `ggcom-inscription-infolettre.php` pour forcer le rechargement des fichiers chez les visiteurs.
-* **Permaliens :** Si l'URL `/inscription-lettre/vannerie/` renvoie une erreur 404 après une migration, rendez-vous dans **Réglages > Permaliens** et cliquez sur **Enregistrer les modifications**.
+* **Permaliens :** Si l'URL `/formulaire-cours-gratuit/vannerie/` renvoie une erreur 404 après une migration, rendez-vous dans **Réglages > Permaliens** et cliquez sur **Enregistrer les modifications**.
 
 ---
 

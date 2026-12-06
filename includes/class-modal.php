@@ -77,7 +77,7 @@ class Modal
             return;
         }
 
-        $iframe_url = home_url('/inscription-lettre/vannerie/');
+        $iframe_url = home_url('/formulaire-cours-gratuit/vannerie/');
         include GGCOM_INFOLETTRE_PATH . 'templates/modal.php';
     }
 }
