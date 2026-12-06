@@ -23,13 +23,13 @@ if (!defined('ABSPATH')) {
                 <label for="ggcom-website">Site web</label>
                 <input type="text" id="ggcom-website" name="website" tabindex="-1" autocomplete="off">
             </div>
-            <div class="ggcom-form-headings">
+            <div class="ggcom-form-headings hidden-if-modal">
                 <div class="ggcom-infolettre-form-block ggcom-infolettre-title">
                     <p>Apprends à tresser avec des feuilles</p>
                 </div>
             </div>
 
-            <div class="ggcom-form-headings">
+            <div class="ggcom-form-headings hidden-if-modal">
                 <div class="ggcom-infolettre-form-block ggcom-infolettre-subtitle">
                     <div class="ggcom-infolettre-text-form-block">
                         <p>Un cours gratuit en 9 leçons pour faire tes premiers pas en vannerie sauvage et fabriquer des dessous de tasse et des cordelettes.</p>
@@ -39,6 +39,21 @@ if (!defined('ABSPATH')) {
                 </div>
             </div>
 
+            <div class="ggcom-form-headings shown-if-modal">
+                <div class="ggcom-infolettre-form-block ggcom-infolettre-title">
+                    <p>🌿 Bienvenue !</p>
+                </div>
+            </div>
+
+            <div class="ggcom-form-headings shown-if-modal">
+                <div class="ggcom-infolettre-form-block ggcom-infolettre-subtitle">
+                    <div class="ggcom-infolettre-text-form-block">
+                        <p>Ici, on apprend la vannerie sauvage, en vrai ou en ligne, à ton rythme.</p>
+                        <p>🌿<strong>Commence par le cours gratuit : Apprends à tresser avec des feuilles.</strong>🌿</p>
+                        <p>9 leçons pour fabriquer tes premiers dessous de tasse et cordelettes.</p>
+                    </div>
+                </div>
+            </div>
             <div class="ggcom-form-group">
                 <div class="ggcom-infolettre-input ggcom-infolettre-form-block">
                     <div class="ggcom-infolettre-entry ggcom-infolettre-entry-block">
@@ -58,7 +73,7 @@ if (!defined('ABSPATH')) {
                 </div>
             </div>
 
-            <div class="ggcom-form-group">
+            <div class="ggcom-form-group  hidden-if-modal">
                 <div class="ggcom-infolettre-input ggcom-infolettre-form-block">
                     <div class="ggcom-infolettre-entry ggcom-infolettre-entry-block">
                         <div class="ggcom-infolettre-label-row">
@@ -85,8 +100,11 @@ if (!defined('ABSPATH')) {
                     <span class="ggcom-btn-text">Recevoir le cours gratuit</span>
                     <span class="ggcom-btn-loader" hidden>Envoi en cours...</span>
                 </button>
-                <p>
+                <p class="hidden-if-modal">
                     <em style="box-sizing: border-box;">Gratuit. Tu recevras le lien du cours et mes prochains partages sur la vannerie sauvage, désinscription en un clic à tout moment.</em>
+                </p>
+                <p class="shown-if-modal">
+                    <em style="box-sizing: border-box;">Tu y trouveras aussi les prochains stages en présentiel et les formations en ligne. Désinscription possible à tout moment.</em>
                 </p>
             </div>
 

@@ -27,15 +27,22 @@
     z-index: -1;
     pointer-events: none;
 }
-.is-inside-iframe .ggcom-infolettre-wrapper {
-  padding: 0;
+.is-inside-iframe { 
+    .ggcom-infolettre-wrapper {
+        padding: 0;
+    }
+    .ggcom-infolettre-wrapper::before {
+        content: none;
+    }
+    .hidden-if-modal {
+        display:none;
+    }
 }
-
-.is-inside-iframe .ggcom-infolettre-wrapper::before {
-  content: none;
+.is-standalone-page { 
+    .shown-if-modal {
+        display:none;
+    }
 }
-
-
 .ggcom-infolettre-wrapper *,
 .ggcom-infolettre-wrapper *::before,
 .ggcom-infolettre-wrapper *::after {
