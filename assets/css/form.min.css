@@ -38,11 +38,10 @@
         display:none;
     }
 }
-.is-standalone-page { 
-    .shown-if-modal {
+.is-standalone-page .shown-if-modal {
         display:none;
-    }
-}
+}   
+
 .ggcom-infolettre-wrapper *,
 .ggcom-infolettre-wrapper *::before,
 .ggcom-infolettre-wrapper *::after {
