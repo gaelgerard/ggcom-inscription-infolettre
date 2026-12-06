@@ -9,8 +9,8 @@ if (!defined('ABSPATH')) {
 }
 ?>
 <div class="ggcom-infolettre-wrapper">
-    <div class="ggcom-infolettre-form-container hidden-if-modal">
-        <div id="form-image-container" class="sib-image-container" style="">
+    <div class="ggcom-infolettre-form-container">
+        <div id="form-image-container" class="hidden-if-modal" style="">
             <img src="<?php echo GGCOM_INFOLETTRE_URL; ?>/assets/images/vannerie-feuilles-tressees.jpg" style="display: block; object-fit: cover; width: 100%; height: 184px;" alt="" title="">
         </div>
         <form class="ggcom-infolettre-form" data-ajax-url="<?php echo esc_url(admin_url('admin-ajax.php')); ?>" novalidate>
