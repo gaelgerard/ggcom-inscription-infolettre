@@ -23,6 +23,7 @@ class Modal
         if (
             is_admin() ||
             get_query_var('ggcom_iframe_form') ||
+            is_page('cours-en-ligne-gratuit-apprendre-la-vannerie-sauvage-avec-des-feuilles-dessous-de-tasse-et-cordelettes') ||
             is_page('comment-acceder-au-cours-en-ligne-dessous-de-tasse-cordelettes')
         ) {
             return false;
