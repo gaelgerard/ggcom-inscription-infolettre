@@ -72,13 +72,13 @@ if (!defined('ABSPATH')) {
                 </div>
             </div>
 
-            <div class="ggcom-form-group  hidden-if-modal">
+            <div class="ggcom-form-group">
                 <div class="ggcom-infolettre-input ggcom-infolettre-form-block">
                     <div class="ggcom-infolettre-entry ggcom-infolettre-entry-block">
                         <div class="ggcom-infolettre-label-row">
                             <label class="ggcom-infolettre-entry-label" for="prenom" data-required="*">Entre ton Prénom</label>
                             <div class="ggcom-infolettre-entry-field">
-                                <input class="ggcom-infolettre-input" maxlength="200" type="text" id="prenom" name="prenom" autocomplete="given-name" placeholder="prenom" data-required="false" />
+                                <input class="ggcom-infolettre-input" maxlength="200" type="text" id="prenom" name="prenom" autocomplete="given-name" placeholder="prenom" data-required="true" required />
                             </div>
                         </div>
                         <label class="ggcom-infolettre-entry-error ggcom-infolettre-entry-error-primary"></label>
