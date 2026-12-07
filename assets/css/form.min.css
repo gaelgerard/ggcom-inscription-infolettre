@@ -86,23 +86,19 @@
     padding: 0 10px;
 }
 
-.ggcom-infolettre-title {
-    p {
-        font-size: 32px;
-        font-weight: 700;
-        text-align: center;
-        color: #3C4858;
-        margin: 16px 0 0;
-    }
+.ggcom-infolettre-title p {
+    font-size: 32px;
+    font-weight: 700;
+    text-align: center;
+    color: #3C4858;
+    margin: 16px 0 0;
 }
 
-.ggcom-infolettre-subtitle {
-    & p {
-        font-size: 17px;
-        text-align: center;
-        color: #3C4858;
-        margin-top: 0;
-    }
+.ggcom-infolettre-subtitle p {
+    font-size: 17px;
+    text-align: center;
+    color: #3C4858;
+    margin-top: 0;
 }
 
 .ggcom-infolettre-entry-label {

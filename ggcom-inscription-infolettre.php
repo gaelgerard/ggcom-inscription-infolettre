@@ -16,7 +16,7 @@ if (!defined('ABSPATH')) {
 }
 
 // Constantes du plugin
-define('GGCOM_INFOLETTRE_VERSION', '1.0.7');
+define('GGCOM_INFOLETTRE_VERSION', '1.0.71');
 define('GGCOM_INFOLETTRE_PATH', plugin_dir_path(__FILE__));
 define('GGCOM_INFOLETTRE_URL', plugin_dir_url(__FILE__));
 

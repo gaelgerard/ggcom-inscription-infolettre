@@ -32,7 +32,7 @@ if (!defined('ABSPATH')) {
                 <div class="ggcom-infolettre-form-block ggcom-infolettre-subtitle">
                     <div class="ggcom-infolettre-text-form-block">
                         <p>Un cours gratuit en 9 leçons pour faire tes premiers pas en vannerie sauvage et fabriquer des dessous de tasse et des cordelettes.</p>
-                        <p>Reçois ton lien pour accéder au cours en ligne</p>
+                        <p><strong>Reçois ton lien pour accéder au cours en ligne</strong></p>
                         <p>🌿<strong>Apprendre la vannerie sauvage avec des feuilles : dessous de tasse et cordelettes</strong>🌿</p>
                     </div>
                 </div>
